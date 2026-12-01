@@ -36,8 +36,8 @@ window.addEventListener('phonebox-spectrum', (e) => frame(e.detail));
 // not under the night screen, on the current page, and not in a Smart Stack card that is not showing. Mounted is not
 // enough: neighbouring pages and hidden stack cards stay mounted, and asking for them would keep the agent capturing.
 // Nor is a panel nobody can see (idle(): screen off, another app in front, a hidden tab).
-const mountedBars = new Set();
-const shows = (m) => !idle() && !document.body.classList.contains('night')
+export const mountedBars = new Set(); // (the Sound sphere, widgets/sphere.js, registers here too)
+export const shows = (m) => !idle() && !document.body.classList.contains('night')
   && m.box.isConnected && pages[curPage] === m.page && !m.box.closest('.stack-item:not(.active)');
 const onScreen = () => [...mountedBars].some(shows);
 

@@ -1970,6 +1970,14 @@ body.controls-top .ap-foot { order: -1; margin-bottom: 4px; }
 .w-spectrum .spec-msg { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: grid; place-items: center; color: var(--muted); font-size: 12px; pointer-events: none; }
 .w-spectrum .spec-msg[hidden] { display: none; }
 
+/* Sound sphere (widgets/sphere.js) */
+.w-sphere { padding: 0; position: relative; overflow: hidden; background: #000; }
+.w-sphere .sph-wrap { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+.w-sphere .sph-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
+.w-sphere .w-title { position: absolute; top: 8px; left: 12px; z-index: 1; }
+.w-sphere .sph-msg { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; color: var(--muted); font-size: 12px; pointer-events: none; z-index: 1; }
+.w-sphere .sph-msg[hidden] { display: none; }
+
 
 /* Note editor (tap a Note widget on the phone) */
 .note-edit { position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, .55); display: flex; align-items: center; justify-content: center; padding: 16px; }

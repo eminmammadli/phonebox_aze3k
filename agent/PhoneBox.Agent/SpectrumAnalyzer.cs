@@ -18,6 +18,8 @@ namespace PhoneBox.Agent;
 public sealed class SpectrumAnalyzer(ConfigStore config, ILogger<SpectrumAnalyzer> log) : IDisposable
 {
     public const string WidgetType = "spectrum";
+    /// <summary>The Sound sphere draws the same frames, so it asks for the same capture.</summary>
+    public const string SphereWidgetType = "sphere";
     /// <summary>Bands per frame; the widget merges them into its own number of bars.</summary>
     public const int Bands = 48;
     /// <summary>Frames per second sent on the live stream.</summary>
@@ -40,7 +42,7 @@ public sealed class SpectrumAnalyzer(ConfigStore config, ILogger<SpectrumAnalyze
     /// <summary>The latest bands, 0–100 each, or null before the first one.</summary>
     public int[]? Frame() => _frame;
 
-    public bool Shown() => config.Get().Widgets(enabledPagesOnly: true).Any(w => w.Type == WidgetType);
+    public bool Shown() => config.Get().Widgets(enabledPagesOnly: true).Any(w => w.Type is WidgetType or SphereWidgetType);
 
     /// <summary>
     /// A panel shows a visualizer: start capture (if needed) and keep it going for a few seconds. Refused (false) when no
